@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::create([
+        User::updateOrCreate([
             'name' => 'Admin',
             'email' => 'admin@gmail.com',
             'address' => 'Phnom Penh',
