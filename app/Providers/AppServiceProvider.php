@@ -1,10 +1,10 @@
 <?php
-
 namespace App\Providers;
 
 use App\Model\OrderNotification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,12 +25,21 @@ class AppServiceProvider extends ServiceProvider
     {
         /*
         |--------------------------------------------------------------------------
+        | Force HTTPS on Production
+        |--------------------------------------------------------------------------
+        */
+
+        if (app()->environment('production')) {
+            URL::forceScheme('https');
+        }
+
+        /*
+        |--------------------------------------------------------------------------
         | Database
         |--------------------------------------------------------------------------
         */
 
         Schema::defaultStringLength(191);
-
 
         /*
         |--------------------------------------------------------------------------
