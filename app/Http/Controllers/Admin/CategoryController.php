@@ -21,7 +21,7 @@ class CategoryController extends Controller
 
     $deactiveCategories = Category::where('status', 'deactive')->count();
 
-    return view('Admin.categories.index', compact(
+    return view('admin.categories.index', compact(
         'category',
         'totalCategories',
         'activeCategories',
