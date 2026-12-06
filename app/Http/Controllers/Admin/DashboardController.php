@@ -102,7 +102,7 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        return view('admin.dashboard', compact(
+        return view('admin.Dashboard', compact(
             'totalOrders',
             'totalProducts',
             'totalCustomers',
