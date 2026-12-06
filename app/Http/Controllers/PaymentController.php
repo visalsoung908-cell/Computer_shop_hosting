@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Model\Order;
 use App\Model\Product;
-use App\Services\PaywayService;
+use App\Services\PayWayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,9 +13,9 @@ use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
-    protected PaywayService $paywayService;
+    protected PayWayService $paywayService;
 
-    public function __construct(PaywayService $paywayService)
+    public function __construct(PayWayService $paywayService)
     {
         $this->paywayService = $paywayService;
     }
