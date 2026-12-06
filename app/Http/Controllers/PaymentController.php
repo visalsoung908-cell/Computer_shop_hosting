@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Model\Order;
 use App\Model\Product;
-use App\Services\PayWayService;
+use App\Services\PaywayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,11 +13,11 @@ use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
-    protected PayWayService $payWayService;
+    protected PaywayService $paywayService;
 
-    public function __construct(PayWayService $payWayService)
+    public function __construct(PaywayService $paywayService)
     {
-        $this->payWayService = $payWayService;
+        $this->paywayService = $paywayService;
     }
 
     /**
@@ -345,7 +345,7 @@ class PaymentController extends Controller
             */
 
             $response =
-                $this->payWayService
+                $this->paywayService
                 ->generateQr($payWayData);
 
             Log::info(
@@ -706,7 +706,7 @@ Log::info('PAYWAY QR RESPONSE', [
             */
 
             $payWayResponse =
-                $this->payWayService
+                $this->paywayService
                 ->checkTransaction(
                     $order->payway_tran_id
                 );
