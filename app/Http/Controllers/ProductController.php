@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
     /**
-     * =========================================================
      * PRODUCT LIST (Simple)
-     * =========================================================
      */
     public function index()
     {
@@ -31,17 +29,11 @@ class ProductController extends Controller
         );
     }
 
-
     /**
-     * =========================================================
-     * PRODUCT LIST (Advanced - with Filter, Sort, Pagination)
-     * =========================================================
+     * PRODUCT LIST (Advanced - Filter, Sort, Pagination)
      */
     public function index2(Request $request)
     {
-        /* =====================================================
-           BASE QUERY
-        ===================================================== */
         $query = Product::with([
             'brand',
             'category',
@@ -49,26 +41,17 @@ class ProductController extends Controller
         ])
             ->where('status', 'active');
 
-
-        /* =====================================================
-           FILTER BY BRAND
-        ===================================================== */
+        // FILTER BY BRAND
         if ($request->filled('brands')) {
             $query->whereIn('brand_id', $request->brands);
         }
 
-
-        /* =====================================================
-           FILTER BY CATEGORY
-        ===================================================== */
+        // FILTER BY CATEGORY
         if ($request->filled('categories')) {
             $query->whereIn('category_id', $request->categories);
         }
 
-
-        /* =====================================================
-           FILTER BY PRICE (Min / Max)
-        ===================================================== */
+        // FILTER BY PRICE
         if ($request->filled('min_price')) {
             $query->where('price', '>=', $request->min_price);
         }
@@ -77,14 +60,9 @@ class ProductController extends Controller
             $query->where('price', '<=', $request->max_price);
         }
 
-
-        /* =====================================================
-           FILTER BY PRICE RANGE (Quick Options)
-        ===================================================== */
+        // FILTER BY PRICE RANGE
         if ($request->filled('price_range')) {
-
             switch ($request->price_range) {
-
                 case 'under_700':
                     $query->where('price', '<', 700);
                     break;
@@ -99,22 +77,15 @@ class ProductController extends Controller
             }
         }
 
-
-        /* =====================================================
-           FILTER BY STOCK
-        ===================================================== */
+        // FILTER BY STOCK
         if ($request->filled('in_stock')) {
             $query->where('stock', '>', 0);
         }
 
-
-        /* =====================================================
-           SORT
-        ===================================================== */
+        // SORT
         $sort = $request->get('sort', 'newest');
 
         switch ($sort) {
-
             case 'price_asc':
                 $query->orderBy('price', 'asc');
                 break;
@@ -136,16 +107,10 @@ class ProductController extends Controller
                 break;
         }
 
-
-        /* =====================================================
-           PAGINATION
-        ===================================================== */
+        // PAGINATION
         $products = $query->paginate(12);
 
-
-        /* =====================================================
-           FILTER DATA (Brands + Categories with Product Count)
-        ===================================================== */
+        // BRANDS
         $brands = Brand::where('status', 'active')
             ->withCount([
                 'products' => function ($q) {
@@ -155,7 +120,7 @@ class ProductController extends Controller
             ->orderBy('name', 'asc')
             ->get();
 
-
+        // CATEGORIES
         $categories = Category::where('status', 'active')
             ->withCount([
                 'products' => function ($q) {
@@ -165,10 +130,6 @@ class ProductController extends Controller
             ->orderBy('name', 'asc')
             ->get();
 
-
-        /* =====================================================
-           RETURN VIEW
-        ===================================================== */
         return view(
             'website.products.index2',
             compact(
@@ -179,17 +140,11 @@ class ProductController extends Controller
         );
     }
 
-
     /**
-     * =========================================================
      * PRODUCT DETAIL
-     * =========================================================
      */
     public function show($id)
     {
-        /* =====================================================
-           CURRENT PRODUCT
-        ===================================================== */
         $product = Product::with([
             'brand',
             'category',
@@ -198,10 +153,7 @@ class ProductController extends Controller
             ->where('status', 'active')
             ->findOrFail($id);
 
-
-        /* =====================================================
-           SIMILAR PRODUCTS
-        ===================================================== */
+        // SIMILAR PRODUCTS
         $similarProducts = Product::with([
             'brand',
             'category',
@@ -214,10 +166,6 @@ class ProductController extends Controller
             ->take(4)
             ->get();
 
-
-        /* =====================================================
-           RETURN VIEW
-        ===================================================== */
         return view(
             'website.products.show',
             compact(
@@ -226,77 +174,91 @@ class ProductController extends Controller
             )
         );
     }
+
     /**
- * =========================================================
- * SEARCH PAGE
- * =========================================================
- */
-public function search(Request $request)
-{
-    $keyword = $request->input('q', '');
+     * SEARCH PAGE
+     */
+    public function search(Request $request)
+    {
+        $keyword = $request->input('q', '');
 
-    $products = Product::with(['brand', 'category', 'model'])
-        ->where('status', 'active')
-        ->where(function ($query) use ($keyword) {
-            $query->where('name', 'LIKE', "%{$keyword}%")
-                  ->orWhere('description', 'LIKE', "%{$keyword}%")
-                  ->orWhere('sku', 'LIKE', "%{$keyword}%")
-                  ->orWhereHas('brand', function ($q) use ($keyword) {
-                      $q->where('name', 'LIKE', "%{$keyword}%");
-                  })
-                  ->orWhereHas('category', function ($q) use ($keyword) {
-                      $q->where('name', 'LIKE', "%{$keyword}%");
-                  });
-        })
-        ->latest()
-        ->paginate(12);
+        $products = Product::with([
+            'brand',
+            'category',
+            'model'
+        ])
+            ->where('status', 'active')
+            ->where(function ($query) use ($keyword) {
+                $query->where('name', 'LIKE', "%{$keyword}%")
+                    ->orWhere('description', 'LIKE', "%{$keyword}%")
+                    ->orWhere('sku', 'LIKE', "%{$keyword}%")
+                    ->orWhereHas('brand', function ($q) use ($keyword) {
+                        $q->where('name', 'LIKE', "%{$keyword}%");
+                    })
+                    ->orWhereHas('category', function ($q) use ($keyword) {
+                        $q->where('name', 'LIKE', "%{$keyword}%");
+                    });
+            })
+            ->latest()
+            ->paginate(12);
 
-    return view('website.products.search', compact('products', 'keyword'));
-}
-
-
-/**
- * =========================================================
- * LIVE SEARCH (AJAX)
- * =========================================================
- */
-public function liveSearch(Request $request)
-{
-    $keyword = $request->input('q', '');
-
-    if (strlen($keyword) < 2) {
-        return response()->json([]);
+        return view(
+            'website.products.search',
+            compact('products', 'keyword')
+        );
     }
 
-    $products = Product::with(['brand', 'category'])
-        ->where('status', 'active')
-        ->where(function ($query) use ($keyword) {
-            $query->where('name', 'LIKE', "%{$keyword}%")
-                  ->orWhere('description', 'LIKE', "%{$keyword}%")
-                  ->orWhere('sku', 'LIKE', "%{$keyword}%")
-                  ->orWhereHas('brand', function ($q) use ($keyword) {
-                      $q->where('name', 'LIKE', "%{$keyword}%");
-                  })
-                  ->orWhereHas('category', function ($q) use ($keyword) {
-                      $q->where('name', 'LIKE', "%{$keyword}%");
-                  });
-        })
-        ->latest()
-        ->take(8)
-        ->get();
+    /**
+     * LIVE SEARCH (AJAX)
+     */
+    public function liveSearch(Request $request)
+    {
+        $keyword = $request->input('q', '');
 
-    $results = $products->map(function ($product) {
-        return [
-            'id'       => $product->id,
-            'name'     => $product->name,
-            'price'    => $product->price,
-            'image'    => $product->image ? asset('products/' . $product->image) : null,
-            'brand'    => $product->brand->name ?? null,
-            'category' => $product->category->name ?? null,
-            'url'      => route('website.product-detail', $product->id),
-        ];
-    });
+        if (strlen($keyword) < 2) {
+            return response()->json([]);
+        }
 
-    return response()->json($results);
-}
+        $products = Product::with([
+            'brand',
+            'category'
+        ])
+            ->where('status', 'active')
+            ->where(function ($query) use ($keyword) {
+                $query->where('name', 'LIKE', "%{$keyword}%")
+                    ->orWhere('description', 'LIKE', "%{$keyword}%")
+                    ->orWhere('sku', 'LIKE', "%{$keyword}%")
+                    ->orWhereHas('brand', function ($q) use ($keyword) {
+                        $q->where('name', 'LIKE', "%{$keyword}%");
+                    })
+                    ->orWhereHas('category', function ($q) use ($keyword) {
+                        $q->where('name', 'LIKE', "%{$keyword}%");
+                    });
+            })
+            ->latest()
+            ->take(8)
+            ->get();
+
+        $results = $products->map(function ($product) {
+            return [
+                'id' => $product->id,
+                'name' => $product->name,
+                'price' => $product->price,
+
+                // RAILWAY PERSISTENT STORAGE IMAGE URL
+                'image' => $product->image
+                    ? asset('storage/products/' . $product->image)
+                    : null,
+
+                'brand' => $product->brand->name ?? null,
+                'category' => $product->category->name ?? null,
+                'url' => route(
+                    'website.product-detail',
+                    $product->id
+                ),
+            ];
+        });
+
+        return response()->json($results);
+    }
 }

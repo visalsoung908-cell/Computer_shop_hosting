@@ -3,7 +3,6 @@
 ========================================================= --}}
 
 <style>
-
     /* =========================================================
        PRODUCT SECTION
     ========================================================= */
@@ -94,14 +93,37 @@
 
 
     /* STAGGER */
-    .product-link:nth-child(1)  { transition-delay: .05s; }
-    .product-link:nth-child(2)  { transition-delay: .10s; }
-    .product-link:nth-child(3)  { transition-delay: .15s; }
-    .product-link:nth-child(4)  { transition-delay: .20s; }
-    .product-link:nth-child(5)  { transition-delay: .25s; }
-    .product-link:nth-child(6)  { transition-delay: .30s; }
-    .product-link:nth-child(7)  { transition-delay: .35s; }
-    .product-link:nth-child(8)  { transition-delay: .40s; }
+    .product-link:nth-child(1) {
+        transition-delay: .05s;
+    }
+
+    .product-link:nth-child(2) {
+        transition-delay: .10s;
+    }
+
+    .product-link:nth-child(3) {
+        transition-delay: .15s;
+    }
+
+    .product-link:nth-child(4) {
+        transition-delay: .20s;
+    }
+
+    .product-link:nth-child(5) {
+        transition-delay: .25s;
+    }
+
+    .product-link:nth-child(6) {
+        transition-delay: .30s;
+    }
+
+    .product-link:nth-child(7) {
+        transition-delay: .35s;
+    }
+
+    .product-link:nth-child(8) {
+        transition-delay: .40s;
+    }
 
 
     /* =========================================================
@@ -175,9 +197,17 @@
 
     @keyframes heartPop {
 
-        0%   { transform: scale(1); }
-        50%  { transform: scale(1.25); }
-        100% { transform: scale(1); }
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.25);
+        }
+
+        100% {
+            transform: scale(1);
+        }
 
     }
 
@@ -306,11 +336,9 @@
         border-radius: 10px;
 
         background:
-            linear-gradient(
-                135deg,
+            linear-gradient(135deg,
                 #2563eb,
-                #4f46e5
-            );
+                #4f46e5);
 
         color: #ffffff;
 
@@ -385,18 +413,18 @@
     }
 
     @keyframes cartSpin {
-        to { transform: rotate(360deg); }
+        to {
+            transform: rotate(360deg);
+        }
     }
 
 
     /* SUCCESS */
     .product-cart-btn.success {
         background:
-            linear-gradient(
-                135deg,
+            linear-gradient(135deg,
                 #059669,
-                #16a34a
-            );
+                #16a34a);
 
         box-shadow:
             0 8px 18px rgba(16, 185, 129, .3);
@@ -665,7 +693,6 @@
         }
 
     }
-
 </style>
 
 
@@ -673,20 +700,14 @@
      ⭐ TOAST WRAPPER (Place at top of body)
 ========================================================= --}}
 
-<div
-    class="cart-toast-wrapper"
-    id="cartToastWrapper"
-></div>
+<div class="cart-toast-wrapper" id="cartToastWrapper"></div>
 
 
 {{-- =========================================================
      PRODUCT SECTION
 ========================================================= --}}
 
-<section
-    class="product-section"
-    id="products"
->
+<section class="product-section" id="products">
 
     <div class="container">
 
@@ -715,17 +736,13 @@
 
             @forelse($products as $product)
 
-                <a
-                    href="{{ route('website.product-detail', $product->id) }}"
-                    class="product-link"
-                >
+                <a href="{{ route('website.product-detail', $product->id) }}" class="product-link">
 
                     <div class="product-card">
 
                         {{-- HEART --}}
 
-                        <div
-                            class="product-wishlist"
+                        <div class="product-wishlist"
                             onclick="
                                 event.preventDefault();
                                 event.stopPropagation();
@@ -733,8 +750,7 @@
                                     {{ $product->id }},
                                     this
                                 );
-                            "
-                        >
+                            ">
 
                             <i class="fa-regular fa-heart"></i>
 
@@ -743,27 +759,31 @@
 
                         {{-- IMAGE --}}
 
-                        @if($product->image)
-
-                            <div class="product-image-box">
-
-                                <img
-                                    src="{{ asset('products/' . $product->image) }}"
-                                    alt="{{ $product->name }}"
-                                    class="product-image"
-                                >
-
-                            </div>
-
+                        @if ($product->image)
                         @else
-
                             <div class="product-no-image">
 
                                 <i class="fa-solid fa-laptop fa-3x"></i>
 
                             </div>
+                            {{-- IMAGE --}}
 
-                        @endif
+                            @if ($product->image)
+                                <div class="product-image-box">
+
+                                    <img src="{{ asset('storage/products/' . $product->image) }}"
+                                        alt="{{ $product->name }}" class="product-image" loading="lazy"
+                                        onerror="this.onerror=null; this.src='{{ asset('images/no-image.png') }}';">
+
+                                </div>
+                            @else
+                                <div class="product-no-image">
+
+                                    <i class="fa-solid fa-laptop fa-3x"></i>
+
+                                </div>
+                            @endif
+                      
 
 
                         {{-- BODY --}}
@@ -775,33 +795,25 @@
                             </h5>
 
 
-                            @if($product->price !== null)
-
+                            @if ($product->price !== null)
                                 <div class="product-price">
                                     ${{ number_format($product->price, 2) }}
                                 </div>
-
                             @else
-
                                 <div class="product-price">
                                     Price unavailable
                                 </div>
-
                             @endif
 
 
                             <div class="product-stock">
 
-                                @if($product->stock > 0)
-
+                                @if ($product->stock > 0)
                                     <i class="fa-solid fa-check text-success"></i>
                                     In Stock
-
                                 @else
-
                                     <i class="fa-solid fa-xmark text-danger"></i>
                                     Out of Stock
-
                                 @endif
 
                             </div>
@@ -809,11 +821,8 @@
 
                             {{-- ⭐ ADD TO CART BUTTON --}}
 
-                            @if($product->stock > 0)
-
-                                <button
-                                    type="button"
-                                    class="product-cart-btn"
+                            @if ($product->stock > 0)
+                                <button type="button" class="product-cart-btn"
                                     onclick="
                                         event.preventDefault();
                                         event.stopPropagation();
@@ -822,27 +831,19 @@
                                             '{{ addslashes($product->name) }}',
                                             this
                                         );
-                                    "
-                                >
+                                    ">
 
                                     <i class="fa-solid fa-cart-plus"></i>
                                     Add to Cart
 
                                 </button>
-
                             @else
-
-                                <button
-                                    type="button"
-                                    class="product-cart-btn out-of-stock"
-                                    disabled
-                                >
+                                <button type="button" class="product-cart-btn out-of-stock" disabled>
 
                                     <i class="fa-solid fa-ban"></i>
                                     Out of Stock
 
                                 </button>
-
                             @endif
 
                         </div>
@@ -881,76 +882,77 @@
 ========================================================= --}}
 
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
 
-document.addEventListener('DOMContentLoaded', function () {
+        /* =====================================================
+           SCROLL ANIMATION
+        ===================================================== */
 
-    /* =====================================================
-       SCROLL ANIMATION
-    ===================================================== */
+        const productTitle =
+            document.querySelector('.product-title');
 
-    const productTitle =
-        document.querySelector('.product-title');
-
-    const productItems =
-        document.querySelectorAll('.product-link');
-
-
-    const productObserver = new IntersectionObserver(
-
-        function (entries) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add('show');
-
-                } else {
-
-                    entry.target.classList.remove('show');
-
-                }
-
-            });
-
-        },
-
-        { threshold: 0.12 }
-
-    );
+        const productItems =
+            document.querySelectorAll('.product-link');
 
 
-    if (productTitle) productObserver.observe(productTitle);
+        const productObserver = new IntersectionObserver(
 
-    productItems.forEach(function (item) {
-        productObserver.observe(item);
+            function(entries) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add('show');
+
+                    } else {
+
+                        entry.target.classList.remove('show');
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+        if (productTitle) productObserver.observe(productTitle);
+
+        productItems.forEach(function(item) {
+            productObserver.observe(item);
+        });
+
     });
 
-});
+
+    /* =========================================================
+       ⭐ SHOW TOAST
+    ========================================================= */
+
+    function showCartToast(productName) {
+
+        const wrapper =
+            document.getElementById('cartToastWrapper');
 
 
-/* =========================================================
-   ⭐ SHOW TOAST
-========================================================= */
-
-function showCartToast(productName) {
-
-    const wrapper =
-        document.getElementById('cartToastWrapper');
+        if (!wrapper) return;
 
 
-    if (!wrapper) return;
+        /* Create Toast */
+
+        const toast =
+            document.createElement('div');
+
+        toast.className = 'cart-toast';
 
 
-    /* Create Toast */
-
-    const toast =
-        document.createElement('div');
-
-    toast.className = 'cart-toast';
-
-
-    toast.innerHTML = `
+        toast.innerHTML = `
 
         <div class="cart-toast-icon">
             <i class="fa-solid fa-check"></i>
@@ -971,165 +973,174 @@ function showCartToast(productName) {
     `;
 
 
-    /* Append */
+        /* Append */
 
-    wrapper.appendChild(toast);
-
-
-    /* Auto Remove After Animation */
-
-    setTimeout(function () {
-
-        if (toast.parentNode) {
-
-            toast.parentNode.removeChild(toast);
-
-        }
-
-    }, 3500);
-
-}
+        wrapper.appendChild(toast);
 
 
-/* =========================================================
-   ⭐ UPDATE CART BADGE (NAVBAR)
-========================================================= */
+        /* Auto Remove After Animation */
 
-function updateCartBadge(count) {
+        setTimeout(function() {
 
-    document
-        .querySelectorAll('.cart-badge')
-        .forEach(function (badge) {
+            if (toast.parentNode) {
 
-            badge.innerText = count;
+                toast.parentNode.removeChild(toast);
 
-            badge.style.display =
-                count > 0 ? 'inline-block' : 'none';
+            }
 
-        });
+        }, 3500);
 
-}
-
-
-/* =========================================================
-   ⭐ ADD TO CART
-========================================================= */
-
-async function addToCart(productId, productName, button) {
-
-    if (
-        button.disabled ||
-        button.classList.contains('loading')
-    ) {
-        return;
     }
 
 
-    const originalHTML =
-        button.innerHTML;
+    /* =========================================================
+       ⭐ UPDATE CART BADGE (NAVBAR)
+    ========================================================= */
+
+    function updateCartBadge(count) {
+
+        document
+            .querySelectorAll('.cart-badge')
+            .forEach(function(badge) {
+
+                badge.innerText = count;
+
+                badge.style.display =
+                    count > 0 ? 'inline-block' : 'none';
+
+            });
+
+    }
 
 
-    /* Loading */
+    /* =========================================================
+       ⭐ ADD TO CART
+    ========================================================= */
 
-    button.classList.add('loading');
-    button.disabled = true;
+    async function addToCart(productId, productName, button) {
+
+        if (
+            button.disabled ||
+            button.classList.contains('loading')
+        ) {
+            return;
+        }
 
 
-    try {
+        const originalHTML =
+            button.innerHTML;
 
-        const response = await fetch(
 
-            `/cart/add/${productId}`,
+        /* Loading */
 
-            {
+        button.classList.add('loading');
+        button.disabled = true;
 
-                method: 'POST',
 
-                headers: {
+        try {
 
-                    'Content-Type':
-                        'application/json',
+            const response = await fetch(
 
-                    'X-CSRF-TOKEN':
-                        '{{ csrf_token() }}',
+                `/cart/add/${productId}`,
 
-                    'Accept':
-                        'application/json',
+                {
 
-                    'X-Requested-With':
-                        'XMLHttpRequest'
+                    method: 'POST',
 
-                },
+                    headers: {
 
-                body: JSON.stringify({
-                    quantity: 1
-                })
+                        'Content-Type': 'application/json',
+
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+
+                        'Accept': 'application/json',
+
+                        'X-Requested-With': 'XMLHttpRequest'
+
+                    },
+
+                    body: JSON.stringify({
+                        quantity: 1
+                    })
+
+                }
+
+            );
+
+
+            const data = await response.json();
+
+
+            /* SUCCESS */
+
+            if (data.success) {
+
+                /* Success Button */
+
+                button.classList.remove('loading');
+                button.classList.add('success');
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-check"></i> Added';
+
+
+                /* ⭐ SHOW TOAST */
+
+                showCartToast(productName);
+
+
+                /* ⭐ UPDATE NAVBAR CART BADGE */
+
+                updateCartBadge(data.cartCount);
+
+
+                /* ⭐ OPEN CART SIDEBAR (same as Product Detail) */
+
+                if (typeof openCartSidebar === 'function') {
+
+                    openCartSidebar();
+
+                }
+
+                /* Fallback: refresh sidebar if openCartSidebar not available */
+                else if (typeof refreshCartSidebar === 'function') {
+
+                    refreshCartSidebar();
+
+                }
+
+
+                /* Reset Button */
+
+                setTimeout(function() {
+
+                    button.classList.remove('success');
+
+                    button.innerHTML = originalHTML;
+
+                    button.disabled = false;
+
+                }, 1500);
 
             }
 
-        );
+            /* FAILED */
+            else {
 
-
-        const data = await response.json();
-
-
-        /* SUCCESS */
-
-        if (data.success) {
-
-            /* Success Button */
-
-            button.classList.remove('loading');
-            button.classList.add('success');
-
-            button.innerHTML =
-                '<i class="fa-solid fa-check"></i> Added';
-
-
-            /* ⭐ SHOW TOAST */
-
-            showCartToast(productName);
-
-
-            /* ⭐ UPDATE NAVBAR CART BADGE */
-
-            updateCartBadge(data.cartCount);
-
-
-            /* ⭐ OPEN CART SIDEBAR (same as Product Detail) */
-
-            if (typeof openCartSidebar === 'function') {
-
-                openCartSidebar();
-
-            }
-
-            /* Fallback: refresh sidebar if openCartSidebar not available */
-
-            else if (typeof refreshCartSidebar === 'function') {
-
-                refreshCartSidebar();
-
-            }
-
-
-            /* Reset Button */
-
-            setTimeout(function () {
-
-                button.classList.remove('success');
+                button.classList.remove('loading');
 
                 button.innerHTML = originalHTML;
 
                 button.disabled = false;
 
-            }, 1500);
+                alert(data.message || 'Failed to add to cart.');
 
-        }
+            }
 
-        /* FAILED */
+        } catch (error) {
 
-        else {
+            console.error('Cart Error:', error);
+
 
             button.classList.remove('loading');
 
@@ -1137,126 +1148,106 @@ async function addToCart(productId, productName, button) {
 
             button.disabled = false;
 
-            alert(data.message || 'Failed to add to cart.');
+
+            alert('Something went wrong. Please try again.');
 
         }
 
-    } catch (error) {
-
-        console.error('Cart Error:', error);
-
-
-        button.classList.remove('loading');
-
-        button.innerHTML = originalHTML;
-
-        button.disabled = false;
-
-
-        alert('Something went wrong. Please try again.');
-
     }
 
-}
 
+    /* =========================================================
+       WISHLIST
+    ========================================================= */
 
-/* =========================================================
-   WISHLIST
-========================================================= */
+    async function addWishlist(productId, button) {
 
-async function addWishlist(productId, button) {
+        try {
 
-    try {
+            const response = await fetch(
 
-        const response = await fetch(
+                `/wishlist/toggle/${productId}`,
 
-            `/wishlist/toggle/${productId}`,
+                {
 
-            {
+                    method: "POST",
 
-                method: "POST",
+                    headers: {
 
-                headers: {
+                        "Content-Type": "application/json",
 
-                    "Content-Type":
-                        "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
 
-                    "X-CSRF-TOKEN":
-                        "{{ csrf_token() }}",
+                        "Accept": "application/json",
 
-                    "Accept":
-                        "application/json",
+                        "X-Requested-With": "XMLHttpRequest"
 
-                    "X-Requested-With":
-                        "XMLHttpRequest"
+                    }
 
                 }
 
+            );
+
+
+            const data = await response.json();
+
+
+            if (data.success) {
+
+                const icon =
+                    button.querySelector('i');
+
+
+                if (data.added) {
+
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                    icon.style.color = '#ef4444';
+
+                } else {
+
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                    icon.style.color = '';
+
+                }
+
+
+                button.classList.remove('heart-animation');
+
+                void button.offsetWidth;
+
+                button.classList.add('heart-animation');
+
+
+                updateWishlistBadge(data.wishlistCount);
+
             }
 
-        );
+        } catch (error) {
 
-
-        const data = await response.json();
-
-
-        if (data.success) {
-
-            const icon =
-                button.querySelector('i');
-
-
-            if (data.added) {
-
-                icon.classList.remove('fa-regular');
-                icon.classList.add('fa-solid');
-                icon.style.color = '#ef4444';
-
-            } else {
-
-                icon.classList.remove('fa-solid');
-                icon.classList.add('fa-regular');
-                icon.style.color = '';
-
-            }
-
-
-            button.classList.remove('heart-animation');
-
-            void button.offsetWidth;
-
-            button.classList.add('heart-animation');
-
-
-            updateWishlistBadge(data.wishlistCount);
+            console.error('Wishlist Error:', error);
 
         }
 
-    } catch (error) {
-
-        console.error('Wishlist Error:', error);
-
     }
 
-}
+
+    /* =========================================================
+       UPDATE WISHLIST BADGE
+    ========================================================= */
+
+    function updateWishlistBadge(count) {
+
+        const badge =
+            document.querySelector('.wishlist-badge');
 
 
-/* =========================================================
-   UPDATE WISHLIST BADGE
-========================================================= */
+        if (badge) {
 
-function updateWishlistBadge(count) {
+            badge.innerText = count;
 
-    const badge =
-        document.querySelector('.wishlist-badge');
-
-
-    if (badge) {
-
-        badge.innerText = count;
+        }
 
     }
-
-}
-
 </script>
