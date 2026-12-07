@@ -40,10 +40,9 @@
 
                 @if(!empty($item['image']))
 
-                    <img
-                        src="{{ asset('products/' . $item['image']) }}"
-                        alt="{{ $item['name'] ?? 'Product' }}"
-                    >
+                     <img src="{{ asset('storage/products/' . $item['image']) }}"
+                                                    alt="{{ $item['name'] ?? 'Product' }}"
+                                                    onerror="this.style.display='none';">
 
                 @else
 
