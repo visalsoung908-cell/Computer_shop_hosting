@@ -759,13 +759,7 @@
 
                         {{-- IMAGE --}}
 
-                        @if ($product->image)
-                        @else
-                            <div class="product-no-image">
-
-                                <i class="fa-solid fa-laptop fa-3x"></i>
-
-                            </div>
+                      
                             {{-- IMAGE --}}
 
                             @if ($product->image)
