@@ -24,7 +24,7 @@ class OrderController extends Controller
             ->paginate(10);
 
         return view(
-            'Admin.orders.index',
+            'admin.orders.index',
             compact('orders')
         );
     }
@@ -60,7 +60,7 @@ class OrderController extends Controller
         ]);
 
         return view(
-            'Admin.orders.edit',
+            'admin.orders.edit',
             compact('order')
         );
     }

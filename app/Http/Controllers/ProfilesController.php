@@ -17,7 +17,7 @@ class ProfilesController extends Controller
     {
         $user = User::findOrFail(Auth::id());
 
-        return view('Admin.profiles.index', compact('user'));
+        return view('admin.profiles.index', compact('user'));
     }
 
 
